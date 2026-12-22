@@ -473,11 +473,25 @@ const App: React.FC = () => {
             </div>
             
             <div className="space-y-8 text-slate-700">
-              {t.profile.about.split('\n\n').map((paragraph, idx) => (
-                <p key={idx} className="text-xl leading-relaxed font-medium">
-                  {paragraph}
-                </p>
-              ))}
+              {t.profile.about.split(/\n\s*\n/).map((paragraph, idx) => {
+                const lines = paragraph.split('\n').map((line) => line.trim());
+                const points = lines.filter((line) => line.startsWith('- '));
+                return (
+                  <div key={idx} className="space-y-4 print:space-y-1 text-xl leading-relaxed font-medium">
+                    <p>{lines.filter((line) => !line.startsWith('- ')).join(' ')}</p>
+                    {points.length > 0 && (
+                      <ul className="space-y-4 print:space-y-1">
+                        {points.map((point) => (
+                          <li key={point} className="flex gap-4">
+                            <div className="w-1.5 h-1.5 rounded-full bg-sunset shrink-0 mt-3.5 print:[print-color-adjust:exact]" aria-hidden={true}></div>
+                            <span>{point.slice(2)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
