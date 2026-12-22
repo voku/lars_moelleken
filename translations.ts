@@ -20,6 +20,14 @@ export interface Translations {
     cta: string;
     location: string;
   };
+  // Refactoring slider in the hero
+  refactor: {
+    title: string;
+    sliderLabel: string;
+    next: string;
+    restart: string;
+    steps: string[];
+  };
   // Profile
   profile: {
     title: string;
@@ -87,6 +95,18 @@ export const translations: Record<Language, Translations> = {
       status: 'Open to Work',
       cta: 'Starten wir ein Projekt',
       location: 'Voerde (Niederrhein), NRW, Deutschland',
+    },
+    refactor: {
+      title: 'Zieh am Regler: eine Funktion, vier PHP-Generationen.',
+      sliderLabel: 'PHP-Version des Codebeispiels',
+      next: 'Modernisieren',
+      restart: 'Von vorn',
+      steps: [
+        'Globale Verbindung, or die() und eine offene SQL-Injection.',
+        'Prepared Statement über PDO. Die SQL-Injection ist geschlossen.',
+        'strict_types und native Typen: int rein, array oder null raus.',
+        'Readonly-Klasse, Constructor Promotion, echtes User-Objekt. PHPStan findet keine Fehler mehr.',
+      ],
     },
     profile: {
       title: 'Senior PHP-Entwickler & Softwarearchitekt',
@@ -156,6 +176,18 @@ Was mich ausmacht:
       status: 'Open to Work',
       cta: "Let's Start a Project",
       location: 'Voerde (Niederrhein), NRW, Germany',
+    },
+    refactor: {
+      title: 'Drag the slider: one function, four generations of PHP.',
+      sliderLabel: 'PHP version of the code example',
+      next: 'Modernize',
+      restart: 'Start over',
+      steps: [
+        'A global connection, or die(), and an open SQL injection.',
+        'A prepared statement through PDO. The SQL injection is closed.',
+        'strict_types and native types: int in, array or null out.',
+        'Readonly class, constructor promotion, a real User object. PHPStan has nothing left to report.',
+      ],
     },
     profile: {
       title: 'Senior PHP Developer & Software Architect',

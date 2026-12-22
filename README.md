@@ -75,6 +75,8 @@ npm run preview
 ## Project Structure
 
 - `App.tsx` - Main application component
+- `RefactorSlider.tsx` / `RefactorSlider.css` - Interactive legacy-to-modern PHP demo in the hero
+- `refactorSteps.ts` - PHP snippets and PHPStan output shown by the demo
 - `constants.ts` - Profile data, projects, skills, and experience
 - `types.ts` - TypeScript type definitions
 - `index.tsx` - Application entry point

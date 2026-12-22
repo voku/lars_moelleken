@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, SKILLS, SOCIAL_LINKS } from './constants';
 import { useLanguage } from './LanguageContext';
+import RefactorSlider from './RefactorSlider';
 
 const CV_MARKDOWN_FILE_PATH = 'cv.md';
 const CV_MARKDOWN_DOWNLOAD_NAME = 'lars-moelleken-cv.md';
@@ -374,8 +375,8 @@ const App: React.FC = () => {
         >
           <div className="light-beam" aria-hidden={true}></div>
           
-          <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-7 space-y-10">
+          <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-12 items-center">
+            <div className="space-y-10">
               <div 
                 className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur border border-white text-meadow-800 text-sm font-extrabold uppercase tracking-widest shadow-sm"
                 role="status"
@@ -434,27 +435,7 @@ const App: React.FC = () => {
               </div>
             </div>
             
-            <div className="lg:col-span-5 hidden lg:block" aria-hidden={true}>
-              <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-sunset-200/50 to-sky-orange/50 rounded-[40px] blur-2xl opacity-50"></div>
-                <div className="relative glass-card p-8 rounded-[40px] shadow-2xl space-y-6 border-white">
-                  <div className="flex gap-2">
-                    <div className="w-3 h-3 rounded-full bg-sunset-200"></div>
-                    <div className="w-3 h-3 rounded-full bg-sky-orange"></div>
-                    <div className="w-3 h-3 rounded-full bg-meadow-200"></div>
-                  </div>
-                  <div className="font-mono text-sm space-y-2 text-slate-700">
-                    <p><span className="text-sunset font-bold">namespace</span> App\Lars;</p>
-                    <p><span className="text-sunset font-bold">class</span> <span className="text-orange-600 font-bold">Architect</span> {'{'}</p>
-                    <p className="pl-6"><span className="text-blue-500">use</span> CleanArchitecture;</p>
-                    <p className="pl-6 mt-4 font-bold text-slate-400">// Skills & Mood</p>
-                    <p className="pl-6"><span className="text-sunset font-bold">public</span> <span className="text-blue-600">$experience</span> = <span className="text-meadow-800">20+ years</span>;</p>
-                    <p className="pl-6"><span className="text-sunset font-bold">public</span> <span className="text-blue-600">$status</span> = <span className="text-meadow-800">'Ready to Modernize'</span>;</p>
-                    <p>{'}'}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <RefactorSlider />
           </div>
         </section>
 
@@ -473,11 +454,25 @@ const App: React.FC = () => {
             </div>
             
             <div className="space-y-8 text-slate-700">
-              {t.profile.about.split('\n\n').map((paragraph, idx) => (
-                <p key={idx} className="text-xl leading-relaxed font-medium">
-                  {paragraph}
-                </p>
-              ))}
+              {t.profile.about.split(/\n\s*\n/).map((paragraph, idx) => {
+                const lines = paragraph.split('\n').map((line) => line.trim());
+                const points = lines.filter((line) => line.startsWith('- '));
+                return (
+                  <div key={idx} className="space-y-4 print:space-y-1 text-xl leading-relaxed font-medium">
+                    <p>{lines.filter((line) => !line.startsWith('- ')).join(' ')}</p>
+                    {points.length > 0 && (
+                      <ul className="space-y-4 print:space-y-1">
+                        {points.map((point) => (
+                          <li key={point} className="flex gap-4">
+                            <div className="w-1.5 h-1.5 rounded-full bg-sunset shrink-0 mt-3.5 print:[print-color-adjust:exact]" aria-hidden={true}></div>
+                            <span>{point.slice(2)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
