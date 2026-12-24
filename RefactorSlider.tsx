@@ -64,21 +64,20 @@ interface EditorProps {
   ghostsRef?: React.Ref<HTMLDivElement>;
 }
 
-/** The code window. Its look follows the era of the code: `data-era` selects the theme. */
 const Editor: React.FC<EditorProps> = ({ step, codeRef, ghostsRef }) => {
   const { file, lines, errors } = REFACTOR_STEPS[step];
   const openErrors = new Set(errors.map(errorId));
   const errorLines = new Set(errors.map((error) => error.line));
+  const status = errors.length === 0 ? 'is-ok' : 'is-error';
 
   return (
-    <div className="refactor-editor" data-era={step}>
+    <div className="refactor-editor">
       <div className="refactor-titlebar">
         <span>{file}</span>
         {/* The full result can be below the fold on small screens, so the count is repeated up here. */}
-        <span className={`refactor-count ${errors.length === 0 ? 'is-ok' : 'is-error'}`} aria-hidden={true}>
+        <span className={`refactor-count ${status}`} aria-hidden={true}>
           {errors.length === 0 ? 'OK' : errorCount(errors.length)}
         </span>
-        <span className="refactor-controls" aria-hidden={true}><i /><i /><i /></span>
       </div>
 
       <div className="refactor-body">
@@ -104,7 +103,7 @@ const Editor: React.FC<EditorProps> = ({ step, codeRef, ghostsRef }) => {
         <div ref={ghostsRef} className="refactor-ghosts" aria-hidden={true} />
       </div>
 
-      <div className="refactor-phpstan" lang="en" translate="no">
+      <div className={`refactor-phpstan ${status}`} lang="en" translate="no">
         <p>$ vendor/bin/phpstan analyse --level=max</p>
         <ul>
           {ALL_ERRORS.map((error) => {
@@ -119,9 +118,7 @@ const Editor: React.FC<EditorProps> = ({ step, codeRef, ghostsRef }) => {
             );
           })}
         </ul>
-        <p className={`refactor-result ${errors.length === 0 ? 'is-ok' : 'is-error'}`}>
-          {phpStanResult(errors.length)}
-        </p>
+        <p className="refactor-result">{phpStanResult(errors.length)}</p>
       </div>
     </div>
   );
