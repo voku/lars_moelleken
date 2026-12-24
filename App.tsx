@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
-  Github, 
-  Linkedin, 
   Globe, 
   MapPin, 
   Mail, 
@@ -17,6 +15,7 @@ import {
   Download,
   Languages
 } from 'lucide-react';
+import { Github, Linkedin } from './BrandIcons';
 import { PROFILE, SKILLS, SOCIAL_LINKS } from './constants';
 import { useLanguage } from './LanguageContext';
 import RefactorSlider from './RefactorSlider';
